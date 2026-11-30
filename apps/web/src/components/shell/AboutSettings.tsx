@@ -9,12 +9,12 @@ import { UpdateSettings } from "./UpdateSettings";
 
 export function AboutSettings() {
   return (
-    <section className="about-settings" aria-label="About AirWaves">
+    <section className="about-settings" aria-label="About AirWaves Video Editor">
       <div className="card about-build">
         <div className="about-identity">
           <img src={appIcon} width={72} height={72} alt="" />
           <div>
-            <h2>AirWaves</h2>
+            <h2>AirWaves Video Editor</h2>
             <dl>
               <div><dt>Version</dt><dd>{__SCARLET_VERSION__}</dd></div>
               {__SCARLET_REVISION__ && (

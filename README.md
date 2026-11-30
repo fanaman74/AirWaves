@@ -2,7 +2,7 @@
   <img src="apps/desktop/src-tauri/icons/128x128.png" width="72" height="72" alt="AirWaves icon">
 </p>
 
-<h1 align="center">AirWaves</h1>
+<h1 align="center">AirWaves Video Editor</h1>
 
 <p align="center">
   <strong>AI video editor for macOS, Windows and Linux, with bring-your-own-key AI providers.</strong><br>
