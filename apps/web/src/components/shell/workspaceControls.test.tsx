@@ -192,7 +192,7 @@ it("shows the desktop build version and telemetry disclosure under About", async
   vi.spyOn(api, "settings").mockResolvedValue({ settings: buildDb().settings });
   await mount(<SettingsPage />, "/settings/skills");
   await click(el.querySelector('a[href="/settings#about"]')!);
-  const about = el.querySelector('section[aria-label="About AirWaves"]')!;
+  const about = el.querySelector('section[aria-label="About AirWaves Video Editor"]')!;
   expect(about.querySelector("dd")?.textContent).toBe(__SCARLET_VERSION__);
   if (__SCARLET_REVISION__) expect(about.textContent).toContain(__SCARLET_REVISION__.slice(0, 7));
   const telemetry = about.querySelector('section[aria-labelledby="telemetry-heading"]')!;

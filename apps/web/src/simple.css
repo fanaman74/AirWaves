@@ -791,3 +791,72 @@ button.queue-head:hover { color: var(--color-fg); }
 .simple-source-dismiss { flex: none; margin: 1px -6px 0 0; color: var(--color-dim); }
 .simple-source-dismiss:hover { color: var(--color-fg); }
 .simple-pass-list.is-moment > li > .subunit { margin-left: 8px; }
+
+/*
+ * AirWaves Video Editor: the chat reads as a cassette J-card's track list. Requests are ruled rows, not filled bands;
+ * the editor's words lead, Scarlet's lines sit a step quieter, and times and counts stand at the right edge in
+ * tabular figures, as a track's length does. Colour stays for what needs the editor (amber) and the picked band (violet).
+ */
+/* The spine: the rail's top edge carries the brand's stripe, and the project's name is set as a spine label. */
+.simple-rail::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, var(--color-stripe-1) 0 33.4%, var(--color-stripe-2) 33.4% 66.7%, var(--color-stripe-3) 66.7% 100%); }
+.simple-header { min-height: 56px; padding-top: 3px; }
+.simple-header h1 { font-family: var(--font-label); font-size: 14px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; font-stretch: semi-condensed; }
+.simple-header-sub { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; }
+.simple-tools .btn-quiet { font-size: 12.5px; padding-inline: 9px; }
+
+/* More air between requests, less inside one. */
+.simple-chat { gap: 26px; padding-top: 18px; }
+.simple-chat::before { margin-top: -26px; }
+
+/* A request's heading: one hairline rule over the editor's words, no fill. */
+.unit > .unit-msg { padding: 11px var(--chat-gutter, 18px) 5px; border-bottom-color: transparent; background: none; }
+.unit > .unit-msg p { color: var(--color-soft); font-weight: 500; }
+.unit > .unit-msg.is-markable:hover { background: rgba(255, 255, 255, .035); }
+.unit > .unit-msg.is-marked, .unit > .unit-msg.is-marked:hover { border-bottom-color: #3a3048; }
+.simple-pin > .unit > .unit-msg { padding-top: 10px; }
+
+/* Times, tokens and where it stands: the track lengths at the right edge. */
+.unit-tokens, .unit-state, .unit-stop, .req-right { font-size: 11.5px; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.unit-tokens { color: var(--color-dim); }
+
+/* Scarlet's words a step under the editor's; what it made, bright where it counts. */
+.req-say { color: var(--color-soft); }
+.req-said { gap: 5px; padding-bottom: 4px; }
+.simple-made-line { color: var(--color-muted); }
+
+/* For you and See all: quieter tabs on the same rule. */
+.simple-review-tabs { gap: 16px; margin: 10px 0 4px; border-bottom-color: var(--color-rule); }
+.simple-review-tab { font-size: 12px; min-height: 26px; }
+
+/* A pass's list and a quoted passage: hairline outlines, no tinted box. */
+.simple-pass, .thread-passage { border-color: var(--color-rule); border-radius: 8px; background: none; }
+.simple-pass-list { border-top-color: var(--color-rule); }
+
+/* The editor's own words are told apart from AirWaves's by colour: a faint violet ground, a violet rule at the left and
+   violet-white words. AirWaves's lines under them stay neutral grey. A request whose edits are marked keeps its
+   deeper violet and brighter, wider rule. */
+.unit > .unit-msg { background: rgba(116, 69, 184, .07); box-shadow: inset 2px 0 0 #6a4ba6; }
+.unit > .unit-msg p { color: #ddd2f0; }
+.unit > .unit-msg.is-markable:hover { background: rgba(116, 69, 184, .12); }
+.unit > .unit-msg.is-marked, .unit > .unit-msg.is-marked:hover { background: #2a2236; box-shadow: inset 3px 0 0 #b48ae6; }
+.unit > .unit-msg.is-marked p { color: #f1eafc; }
+.subunit { border-left-color: #6a4ba6; }
+.subunit-msg p { color: #ddd2f0; }
+.req-say, .simple-msg.from-scarlet p { color: #c9c9c6; }
+
+/* Folding: a chevron in the request's left gutter folds everything under the request, AirWaves's response, its steps,
+   lists and learnings, to one faded line. The request itself always shows in full. */
+.unit > .unit-msg { position: relative; }
+.fold-toggle { position: absolute; left: 2px; top: 12px; display: grid; place-items: center; width: 15px; height: 17px; padding: 0; border: 0;
+  border-radius: 3px; background: none; color: #9d86c9; cursor: pointer; transition: color .12s; }
+.fold-toggle:is(:hover, :focus-visible) { color: var(--color-fg); }
+.fold-toggle > svg { transform: rotate(90deg); transition: transform .15s ease-out; }
+.fold-toggle[aria-expanded="false"] > svg { transform: rotate(0deg); }
+.unit.is-response-folded > .req { max-height: 30px; overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent); -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+.unit.is-response-folded > .simple-learned { display: none; }
+@media (prefers-reduced-motion: reduce) { .fold-toggle > svg { transition: none; } }
+/* The editor's answer to a question, and anything else they said outside a request, is theirs too. */
+.req-say.is-yours, .simple-turn > .simple-msg.from-you p, .simple-msg.from-you p { color: #ddd2f0; }
+.req-say.is-yours, .simple-turn > .simple-msg.from-you { border-left-color: #6a4ba6; }

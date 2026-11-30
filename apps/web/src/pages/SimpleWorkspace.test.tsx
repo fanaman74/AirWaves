@@ -161,6 +161,30 @@ it("shows every request as one chat, oldest first", async () => {
   expect(container.querySelector(".cut-heading")).toBeNull();
 });
 
+it("folds everything under a request from the chevron on its row, and never the request itself", async () => {
+  await show();
+  const unit = units().find(u => u.querySelector(':scope > .unit-msg button[data-fold="response"]'))!;
+  const sameUnit = () => units().find(u => u.dataset.run === unit.dataset.run)!;
+  const fold = () => sameUnit().querySelector<HTMLButtonElement>(':scope > .unit-msg button[data-fold="response"]')!;
+  const words = () => sameUnit().querySelector(":scope > .unit-msg p")!.textContent;
+  const before = words();
+  const marked = sameUnit().querySelector(":scope > .unit-msg")!.classList.contains("is-marked");
+  // It starts open, and says what it folds.
+  expect([fold().getAttribute("aria-expanded"), fold().getAttribute("aria-label")]).toEqual(["true", "Collapse response"]);
+
+  await click(fold());
+  expect(sameUnit().classList.contains("is-response-folded")).toBe(true);
+  expect([fold().getAttribute("aria-expanded"), fold().getAttribute("aria-label")]).toEqual(["false", "Expand response"]);
+  // The request stays whole, and the chevron is not a press on the band: what the timeline marks stays as it was.
+  expect(words()).toBe(before);
+  expect(sameUnit().querySelector(":scope > .unit-msg")!.classList.contains("is-folded")).toBe(false);
+  expect(sameUnit().querySelector(":scope > .unit-msg")!.classList.contains("is-marked")).toBe(marked);
+
+  await click(fold());
+  expect(sameUnit().classList.contains("is-response-folded")).toBe(false);
+  expect(fold().getAttribute("aria-expanded")).toBe("true");
+});
+
 it("draws no diamond for a caption on the timeline, which marks only what needs the editor", async () => {
   // The timeline places its marks once it has a width, which a test has to give it.
   vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (this: HTMLElement) { return this.classList.contains("timeline-slider") ? 800 : 0; });
@@ -7081,7 +7105,7 @@ it("leaves a finished request as its heading with active time and what it made",
   const run = runOf("task_done");
   const unit = run.closest<HTMLElement>(".unit")!;
   // The heading is the editor's words, with no name or number: "Edit 14" anywhere is an edit AirWaves made.
-  expect(unit.querySelector(".unit-msg > :not(.simple-who, p, .unit-state, .unit-stop, .unit-tokens)")).toBeNull();
+  expect(unit.querySelector(".unit-msg > :not(.simple-who, p, .unit-state, .unit-stop, .unit-tokens, .fold-toggle)")).toBeNull();
   expect(unit.querySelector(".unit-msg > .unit-tokens > .run-work-time")?.textContent).toMatch(/^\d+m \d+s$/);
   const words = unit.querySelector(".unit-msg p")!;
   expect(words.lastChild?.textContent).toBe(requestTextFor("task_done"));

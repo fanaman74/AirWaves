@@ -318,15 +318,15 @@ export function SettingsPage() {
           <Link className="btn-quiet" to={returnTo ?? "/"} replace={!!returnTo} aria-label={backLabel} aria-keyshortcuts="Escape" title={`${backLabel} (Esc)`}>
             ← {backLabel}
           </Link>
-          <nav className="control-tabs" aria-label="Settings sections">
+          <button className="btn-quiet" title="Shortcut: ?" onClick={() => setShortcutsOpen(true)}>Keyboard shortcuts</button>
+          <WindowActions inSettings />
+          <nav className="settings-tabs" aria-label="Settings sections">
             {tabs.map((t) => (
-              <Link key={t.id} to={t.to} aria-current={tab === t.id} className={`rounded-md px-3 py-1.5 text-[13px] ${tab === t.id ? "bg-raised text-fg" : "text-muted hover:text-fg"}`}>
+              <Link key={t.id} to={t.to} aria-current={tab === t.id} className="settings-tab spine-label">
                 {t.label}
               </Link>
             ))}
           </nav>
-          <button className="btn-quiet" title="Shortcut: ?" onClick={() => setShortcutsOpen(true)}>Keyboard shortcuts</button>
-          <WindowActions inSettings />
         </PageHeading>
         {tab === "general" && (
           <>

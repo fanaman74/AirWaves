@@ -885,11 +885,27 @@ const PAUSED_HINT = "Editing is paused. Resume picks this up where it left off."
  * `pinHost`, and takes its place in the chat when it's done. A request still waiting its turn isn't here at all; it's in
  * the tray on the message box.
  */
+/** Which requests and responses the editor folded, kept for as long as the window is open. */
+const foldedInChat = new Set<string>();
+
+/** A small chevron in the request's left gutter that folds everything under it to one line, and opens it again. */
+function FoldToggle({ open, onToggle }: { open: boolean; onToggle(): void }) {
+  const name = `${open ? "Collapse" : "Expand"} response`;
+  return <button type="button" className="fold-toggle" data-fold="response" aria-expanded={open} aria-label={name} title={name}
+    onClick={e => { e.stopPropagation(); onToggle(); }}><Icon name="chevron" size={11} /></button>;
+}
+
 function Turn({ projectId, thread, actions, pinned, pinHost, list: passList, reportReviewMarkers }: { projectId: string; thread: Thread; actions: ChatActions; pinned?: string; pinHost: HTMLElement | null;
   reportReviewMarkers?: ReportReviewMarkers;
   /** Which of this request's lists is open. */
   list: PassList }) {
   const notes = useProjectStore(s => s.current?.notes ?? []);
+  const [, refold] = useState(0);
+  const isFolded = (key: string) => foldedInChat.has(key);
+  const toggleFold = (key: string) => {
+    if (!foldedInChat.delete(key)) foldedInChat.add(key);
+    refold(n => n + 1);
+  };
   // Only this thread's runs: every streamed event replaces the project's map, and this thread rebuilds only for its own.
   const events = useProjectStore(useShallow(s => Object.fromEntries(thread.tasks.flatMap(t => {
     const own = s.current?.taskEvents[t.id];
@@ -1234,14 +1250,15 @@ function Turn({ projectId, thread, actions, pinned, pinHost, list: passList, rep
     const markable = !!actions.mark && thread.changes.some(c => c.state === "approved");
     const marked = markable && actions.marked === thread.id;
     const pressable = markable || !!actions.fitTimeline;
-    const block = <div key={run.root} className="unit" data-run={run.root} data-pinned={isPinned || undefined}>
+    const responseFolded = !!request && isFolded(run.root);
+    const block = <div key={run.root} className={`unit${responseFolded ? " is-response-folded" : ""}`} data-run={run.root} data-pinned={isPinned || undefined}>
       {request && <div className={`unit-msg${pressable ? " is-markable" : ""}${marked ? " is-marked" : ""}`}
         aria-current={marked || undefined} onClick={pressable ? e => {
           // A press on long words opens or folds them, and leaves the timeline as it is.
           if ((e.target as Element).closest('button, a, input, textarea, [role="menu"], .said.is-clipped, .said.is-open') || window.getSelection()?.toString()) return;
           if (markable) actions.mark!(thread.id);
           actions.fitTimeline?.();
-        } : undefined}><span className="simple-who">You</span>
+        } : undefined}><FoldToggle open={!responseFolded} onToggle={() => toggleFold(run.root)} /><span className="simple-who">You</span>
         <Said lead={<>{(about ?? tag) && <span className="simple-revising">{about ?? tag}</span>}<MarkedFrameOnRequest projectId={projectId} task={task} /></>} text={request.text} />
         <span className="unit-state">{standing}</span>{headingEnd}</div>}
       {bundle}
@@ -1250,7 +1267,7 @@ function Turn({ projectId, thread, actions, pinned, pinHost, list: passList, rep
     </div>;
     // AirWaves's closing words on what it applied read under the block and go where it goes: above the message box
     // with it, and out of the chat with a request about one cut or edit that has left. The open list takes their place.
-    const replies = listing ? [] : entries.flatMap((e, i) => closingReply(e) && ids.has(e.replyTo!) ? [loose(e, i)] : []);
+    const replies = listing || responseFolded ? [] : entries.flatMap((e, i) => closingReply(e) && ids.has(e.replyTo!) ? [loose(e, i)] : []);
     // Always the same shape, so the block isn't mounted anew when its replies give way to its list and come back.
     const node = <Fragment key={run.root}>{block}{replies}</Fragment>;
     return isPinned && pinHost ? createPortal(node, pinHost, run.root) : node;
