@@ -30,17 +30,22 @@
 }
 
 .boot-wordmark {
-  font-size: 30px;
-  font-weight: 650;
-  letter-spacing: -.02em;
-  background: linear-gradient(100deg, var(--color-fg) 0%, var(--color-fg) 40%, var(--color-accent-soft) 50%, var(--color-fg) 60%, var(--color-fg) 100%);
-  background-size: 250% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: boot-sheen 2.8s ease-in-out infinite;
-  animation-delay: var(--since);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
 }
+.boot-stripe { width: 54px; height: 4px; border-radius: 1px; }
+.boot-name {
+  font-family: var(--font-label);
+  font-size: 34px;
+  font-weight: 650;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-stretch: semi-condensed;
+  line-height: 1;
+  color: var(--color-fg);
+}
+.boot-product { color: var(--color-muted); font-size: 12px; letter-spacing: .32em; margin-right: -.32em; }
 
 .boot-editor {
   --track: min(360px, 78vw);

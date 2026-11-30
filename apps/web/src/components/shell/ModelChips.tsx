@@ -54,11 +54,11 @@ function Chip({ icon, label, value, onClick, active, muted, data }: {
   return (
     <button type="button" onClick={onClick} data-chip={data} aria-expanded={active}
       title={`${label}: ${value}. Click to write, improve and save a prompt.`}
-      className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] shadow-sm backdrop-blur max-w-[260px] ${active ? "border-accent bg-raised text-fg" : "border-line bg-raised/90 text-muted hover:text-fg"}`}>
+      className={`model-chip ${active ? "is-open" : ""}`}>
       <Icon name={icon} size={12} />
-      <span className="font-medium text-fg">{label}</span>
-      <span className={`truncate ${muted ? "italic" : ""}`}>{value}</span>
-      <span aria-hidden className="opacity-70">✨</span>
+      <span className="spine-label model-chip-label">{label}</span>
+      <span className={`model-chip-value truncate ${muted ? "is-unset" : ""}`}>{value}</span>
+      <Icon name="chevron" size={11} />
     </button>
   );
 }
@@ -86,11 +86,11 @@ function ChipCard({ kind, title, agent, model, onClose, hasMusic }: {
 
   return (
     <div ref={ref} role="dialog" aria-label={kind === "edit" ? "Editing prompt" : "Music prompt"} data-chip-card={kind}
-      className="pointer-events-auto w-[min(440px,calc(100vw-24px))] rounded-xl border border-line bg-panel p-4 shadow-xl">
+      className="model-chip-card pointer-events-auto w-[min(440px,calc(100vw-24px))] rounded-xl border border-line bg-panel p-4">
       <div className="flex items-start gap-2 mb-2">
         <div className="flex-1 min-w-0">
-          <div className="text-[13px] font-semibold text-fg">{kind === "edit" ? "Editing model" : "Music model"}</div>
-          <div className="text-[12px] text-muted truncate">{title}</div>
+          <div className="spine-label text-fg">{kind === "edit" ? "Editing model" : "Music model"}</div>
+          <div className="mt-1.5 text-[13px] text-soft truncate">{title}</div>
         </div>
         <Link to={kind === "edit" ? "/settings#instructions" : "/settings#providers"} className="btn-quiet text-[12px]" onClick={onClose}>
           <Icon name="settings" size={12} /> {kind === "edit" ? "Instructions" : "Settings"}

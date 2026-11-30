@@ -4,6 +4,10 @@ What changed in Scarlet, newest first, in the words an editor would use. Scarlet
 
 Add one line under today's date for each change an editor would notice. Leave out changes to tests, builds and tooling.
 
+## November 30, 2026
+
+- The app is now called AirWaves Video Editor, with a new look: requests in the chat read as a clean list without grey boxes, page titles and the model chips use a narrow capital style, and Settings has one row of tabs under its title.
+
 ## November 19, 2026
 
 - Scarlet can now check whether a recording's lips keep time with its sound and, when they're off, move the picture to match while every cut stays where you heard it.

@@ -51,7 +51,11 @@ export function BootSplash({ line }: { line?: string }) {
       style={{ "--since": `${(-since / 1000).toFixed(3)}s` } as React.CSSProperties}>
       <div className="boot-glow" aria-hidden />
       <section className="boot-stage">
-        <div className="boot-wordmark" aria-hidden>AirWaves</div>
+        <div className="boot-wordmark" aria-hidden>
+          <span className="boot-stripe brand-stripe" />
+          <span className="boot-name">AirWaves</span>
+          <span className="boot-product spine-label">Video Editor</span>
+        </div>
 
         <div className="boot-editor" aria-hidden>
           <div className="boot-track">

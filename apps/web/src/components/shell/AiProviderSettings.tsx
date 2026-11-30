@@ -165,7 +165,7 @@ function ProviderCard({ status, onChanged }: { status: ApiProviderStatus; onChan
   const inputId = `key-${status.id}`;
 
   return (
-    <div className="rounded-xl border border-line bg-bg/40 p-4" data-provider={status.id}>
+    <div className="provider-section" data-provider={status.id}>
       <div className="flex flex-wrap items-center gap-3 mb-3">
         <ProviderMark id={status.id} />
         <div className="min-w-0 flex-1">

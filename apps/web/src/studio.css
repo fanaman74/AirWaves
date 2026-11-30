@@ -679,3 +679,59 @@
 .new-project-files li:hover .new-project-file-remove, .new-project-file-remove:focus-visible { color: var(--color-muted); }
 .new-project-file-remove:hover { background: var(--color-line); color: var(--color-fg); }
 .new-project-file-remove:disabled { visibility: hidden; }
+
+/* AirWaves Video Editor: page titles are set as an inlay's spine, in condensed capitals under the brand stripe. */
+.page-heading h1 {
+  font-family: var(--font-label);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 650;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  font-stretch: semi-condensed;
+  line-height: 1;
+}
+.page-heading h1::before {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 4px;
+  margin-bottom: 12px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--color-stripe-1) 0 33.4%, var(--color-stripe-2) 33.4% 66.7%, var(--color-stripe-3) 66.7% 100%);
+}
+/* Settings' sections: an index of tabs on one rule, the current one underlined in white. */
+.settings-page .page-heading { align-items: end; row-gap: 22px; margin-bottom: 22px; }
+.settings-page .page-heading > div:first-child { flex: 1; }
+.settings-page .heading-actions { display: contents; }
+.settings-page .page-heading > .heading-actions > :not(.settings-tabs) { align-self: end; }
+.settings-tabs { order: 9; flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 2px 22px; border-bottom: 1px solid var(--color-line); }
+.settings-tab { display: inline-flex; align-items: center; min-height: 34px; margin-bottom: -1px; padding: 0; border-bottom: 2px solid transparent;
+  color: var(--color-dim); font-size: 11.5px; transition: color .12s, border-color .12s; }
+.settings-tab:hover { color: var(--color-fg); }
+.settings-tab[aria-current="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); }
+/* The library's title is the same spine as every page's, and its column heads are an inlay's track-list heads. */
+.library-heading h1 {
+  font-family: var(--font-label);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 650;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  font-stretch: semi-condensed;
+  line-height: 1;
+}
+.library-heading h1::before {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 4px;
+  margin-bottom: 12px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--color-stripe-1) 0 33.4%, var(--color-stripe-2) 33.4% 66.7%, var(--color-stripe-3) 66.7% 100%);
+}
+.library-heading { margin-top: 6px; }
+.project-columns { font-family: var(--font-label); font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-stretch: semi-condensed; color: var(--color-dim); }
+.list .project-card, .list .project-card:last-child { border-color: var(--color-rule); }
+.project-date { font-variant-numeric: tabular-nums; }
+/* One provider per ruled section inside the AI providers card, not a card within the card. */
+.provider-section { padding: 18px 0 4px; border-top: 1px solid var(--color-line); }
+.provider-section:first-of-type { margin-top: 4px; }

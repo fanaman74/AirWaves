@@ -2,24 +2,33 @@
 @import "./studio.css";
 
 @theme {
+  /* AirWaves violet: the brand's one colour, spent as the spine stripe and a selected request's band. */
   --color-accent: #7445b8;
   --color-accent-soft: #b89ada;
   --color-accent-dim: rgba(165, 122, 214, .12);
-  /* Keep editing surfaces achromatic. Color identifies voice input and status. */
-  --color-hi: #f3f3f3;
+  --color-stripe-1: #4b2a86;
+  --color-stripe-2: #7445b8;
+  --color-stripe-3: #b89ada;
+  /* Keep editing surfaces achromatic. Color identifies voice input and status. A J-card's ground: black under one
+     graphite panel, drawn apart by hairline rules rather than filled boxes. */
+  --color-hi: #f4f4f2;
   --color-hi-dim: rgba(255, 255, 255, .08);
-  --color-bg: #101010;
-  --color-panel: #181818;
-  --color-raised: #272727;
-  --color-line: #333333;
-  --color-fg: #f1f1f1;
-  --color-muted: #b2b2b2;
-  --color-dim: #929292;
+  --color-bg: #0c0c0d;
+  --color-panel: #151516;
+  --color-raised: #232325;
+  --color-line: #2b2b2e;
+  --color-rule: #222225;
+  --color-fg: #f2f2f0;
+  --color-soft: #d4d4d1;
+  --color-muted: #a9a9a6;
+  --color-dim: #8b8b88;
   --color-ok: #7ed4b3;
   --color-warn: #edc285;
   --color-bad: #ffa09c;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif;
+  /* The spine's voice: condensed capitals, as a cassette inlay's spine and labels are set. */
+  --font-label: "Bahnschrift SemiCondensed", "Bahnschrift", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 }
 
 html,
@@ -47,7 +56,16 @@ body {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #454545 transparent;
+  scrollbar-color: #3e3e42 transparent;
+}
+
+::selection {
+  background: rgba(184, 154, 218, .32);
+  color: var(--color-fg);
+}
+
+:where(input, textarea, [contenteditable]) {
+  caret-color: var(--color-accent-soft);
 }
 
 /* Where the keyboard is, on anything that can be pressed: one thin ring, the same on every button, link and
@@ -102,25 +120,25 @@ input[type="range"] {
  */
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium leading-none whitespace-nowrap transition-colors select-none disabled:cursor-not-allowed bg-hi text-bg hover:bg-white disabled:bg-raised disabled:text-dim;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium leading-none whitespace-nowrap transition-colors select-none disabled:cursor-not-allowed bg-hi text-bg hover:bg-white disabled:bg-raised disabled:text-dim;
     min-height: 32px;
-    box-shadow: inset 0 1px 0 #ffffff60, 0 2px 5px #0002;
+    box-shadow: 0 1px 2px #0006;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium leading-none whitespace-nowrap transition-colors select-none disabled:cursor-not-allowed bg-transparent text-fg border border-line hover:bg-raised disabled:text-dim disabled:hover:bg-transparent;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium leading-none whitespace-nowrap transition-colors select-none disabled:cursor-not-allowed bg-transparent text-fg border border-line hover:bg-raised disabled:text-dim disabled:hover:bg-transparent;
     min-height: 32px;
   }
   .btn-quiet {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium leading-none whitespace-nowrap transition-colors select-none disabled:cursor-not-allowed bg-transparent text-muted hover:text-fg hover:bg-raised disabled:text-dim disabled:hover:bg-transparent;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium leading-none whitespace-nowrap transition-colors select-none disabled:cursor-not-allowed bg-transparent text-muted hover:text-fg hover:bg-raised disabled:text-dim disabled:hover:bg-transparent;
   }
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium leading-none whitespace-nowrap transition-colors select-none disabled:cursor-not-allowed bg-transparent text-bad border border-bad/40 hover:bg-bad/10 disabled:opacity-40;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium leading-none whitespace-nowrap transition-colors select-none disabled:cursor-not-allowed bg-transparent text-bad border border-bad/40 hover:bg-bad/10 disabled:opacity-40;
   }
   .btn-icon {
     @apply inline-flex items-center justify-center rounded-md size-8 text-muted hover:text-fg hover:bg-raised transition-colors disabled:opacity-40 disabled:hover:bg-transparent;
   }
   .field {
-    @apply w-full rounded-lg bg-bg px-3 py-2 text-[13px] text-fg placeholder:text-dim disabled:opacity-50;
+    @apply w-full rounded-md bg-bg px-3 py-2 text-[13px] text-fg placeholder:text-dim disabled:opacity-50;
   }
   .label {
     @apply block text-[12px] font-medium text-muted mb-1.5;
@@ -130,6 +148,20 @@ input[type="range"] {
   }
   .card {
     @apply rounded-xl bg-panel border border-line;
+  }
+  /* A spine label: condensed, tracked capitals. Rank by case and weight, not by another size. */
+  .spine-label {
+    font-family: var(--font-label);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .09em;
+    line-height: 1;
+    text-transform: uppercase;
+    font-stretch: semi-condensed;
+  }
+  /* The spine stripe: three bands of AirWaves violet, the brand's one mark of colour. */
+  .brand-stripe {
+    background: linear-gradient(90deg, var(--color-stripe-1) 0 33.4%, var(--color-stripe-2) 33.4% 66.7%, var(--color-stripe-3) 66.7% 100%);
   }
   .kbd {
     @apply inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded border border-current/30 text-[10.5px] font-mono leading-none opacity-80;
@@ -224,3 +256,28 @@ input[type="range"] {
   }
 }
 
+
+/* The model chips: two J-card labels at the window's top right, a spine word then the model, hairline-edged. */
+.model-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 280px;
+  height: 28px;
+  padding: 0 9px 0 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--color-panel);
+  color: var(--color-muted);
+  font-size: 12px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 35%);
+  transition: color .12s, border-color .12s, background-color .12s;
+}
+.model-chip:hover { color: var(--color-fg); border-color: #3a3a3e; }
+.model-chip.is-open { color: var(--color-fg); border-color: var(--color-accent); background: var(--color-raised); }
+.model-chip-label { color: var(--color-fg); font-size: 10.5px; }
+.model-chip-value { min-width: 0; }
+.model-chip-value.is-unset { color: var(--color-dim); }
+.model-chip > svg:last-child { flex: none; transform: rotate(90deg); opacity: .7; transition: transform .15s; }
+.model-chip.is-open > svg:last-child { transform: rotate(-90deg); }
+.model-chip-card { box-shadow: 0 12px 32px rgb(0 0 0 / 50%); }

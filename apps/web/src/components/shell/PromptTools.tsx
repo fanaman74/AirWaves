@@ -3,7 +3,7 @@ import type { PromptKind, SavedPrompt } from "@scarlet/shared";
 import { api, errorMessage } from "../../lib/client";
 import { Icon, InlineError, Spinner } from "../ui/primitives";
 
-/** A prompt box with ✨ Improve (rewritten by the editor's own AI provider), Save, and the saved prompts of this kind. */
+/** A prompt box with Improve (rewritten by the editor's own AI provider), Save, and the saved prompts of this kind. */
 export function PromptTools({ kind, text, onText, agent, model, actions, rows = 5, placeholder }: {
   kind: PromptKind;
   text: string;
@@ -57,7 +57,7 @@ export function PromptTools({ kind, text, onText, agent, model, actions, rows = 
       />
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className="btn-primary" data-action="improve" disabled={!text.trim() || !!busy} onClick={() => void improve()}>
-          {busy === "improve" ? <Spinner className="size-3" /> : <span aria-hidden>✨</span>} Improve
+          {busy === "improve" ? <Spinner className="size-3" /> : <Icon name="pencil" size={12} />} Improve
         </button>
         {previous !== null && (
           <button type="button" className="btn-quiet" onClick={() => { onText(previous); setPrevious(null); setNote(""); }}>
