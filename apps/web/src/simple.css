@@ -832,3 +832,31 @@ button.queue-head:hover { color: var(--color-fg); }
 /* A pass's list and a quoted passage: hairline outlines, no tinted box. */
 .simple-pass, .thread-passage { border-color: var(--color-rule); border-radius: 8px; background: none; }
 .simple-pass-list { border-top-color: var(--color-rule); }
+
+/* The editor's own words are told apart from AirWaves's by colour: a faint violet ground, a violet rule at the left and
+   violet-white words. AirWaves's lines under them stay neutral grey. A request whose edits are marked keeps its
+   deeper violet and brighter, wider rule. */
+.unit > .unit-msg { background: rgba(116, 69, 184, .07); box-shadow: inset 2px 0 0 #6a4ba6; }
+.unit > .unit-msg p { color: #ddd2f0; }
+.unit > .unit-msg.is-markable:hover { background: rgba(116, 69, 184, .12); }
+.unit > .unit-msg.is-marked, .unit > .unit-msg.is-marked:hover { background: #2a2236; box-shadow: inset 3px 0 0 #b48ae6; }
+.unit > .unit-msg.is-marked p { color: #f1eafc; }
+.subunit { border-left-color: #6a4ba6; }
+.subunit-msg p { color: #ddd2f0; }
+.req-say, .simple-msg.from-scarlet p { color: #c9c9c6; }
+
+/* Folding: a chevron in the request's left gutter folds everything under the request, AirWaves's response, its steps,
+   lists and learnings, to one faded line. The request itself always shows in full. */
+.unit > .unit-msg { position: relative; }
+.fold-toggle { position: absolute; left: 2px; top: 12px; display: grid; place-items: center; width: 15px; height: 17px; padding: 0; border: 0;
+  border-radius: 3px; background: none; color: #9d86c9; cursor: pointer; transition: color .12s; }
+.fold-toggle:is(:hover, :focus-visible) { color: var(--color-fg); }
+.fold-toggle > svg { transform: rotate(90deg); transition: transform .15s ease-out; }
+.fold-toggle[aria-expanded="false"] > svg { transform: rotate(0deg); }
+.unit.is-response-folded > .req { max-height: 30px; overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent); -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+.unit.is-response-folded > .simple-learned { display: none; }
+@media (prefers-reduced-motion: reduce) { .fold-toggle > svg { transition: none; } }
+/* The editor's answer to a question, and anything else they said outside a request, is theirs too. */
+.req-say.is-yours, .simple-turn > .simple-msg.from-you p, .simple-msg.from-you p { color: #ddd2f0; }
+.req-say.is-yours, .simple-turn > .simple-msg.from-you { border-left-color: #6a4ba6; }
